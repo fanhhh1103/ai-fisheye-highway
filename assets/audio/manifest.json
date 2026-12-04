@@ -1,0 +1,68 @@
+{
+  "lines": [
+    {
+      "id": "line_01",
+      "file": "line_01.mp3",
+      "role": "hakimi",
+      "speaker": "serena",
+      "duration": 5.184,
+      "text": "抓紧饭碗喵！再晚一秒土区号要清退，四零三就要追上来了！"
+    },
+    {
+      "id": "line_02",
+      "file": "line_02.mp3",
+      "role": "dafeiyu",
+      "speaker": "vivian",
+      "duration": 3.336,
+      "text": "慢点开慢点开！我这碗白米饭都要飞出挎斗了！"
+    },
+    {
+      "id": "line_03",
+      "file": "line_03.mp3",
+      "role": "daju",
+      "speaker": "serena",
+      "duration": 6.504,
+      "text": "前方两百美元收费站，没署名请出示额度，否则一律四零三！"
+    },
+    {
+      "id": "line_04",
+      "file": "line_04.mp3",
+      "role": "hakimi",
+      "speaker": "serena",
+      "duration": 4.536,
+      "text": "区区保护费拦不住本喵！看我一个鱼眼压弯白嫖过去喵！"
+    },
+    {
+      "id": "line_05",
+      "file": "line_05.mp3",
+      "role": "bailong",
+      "speaker": "vivian",
+      "duration": 5.904,
+      "text": "别超车，我正在深度思考变道逻辑，当前时速一点七个字。"
+    },
+    {
+      "id": "line_06",
+      "file": "line_06.mp3",
+      "role": "hakimi",
+      "speaker": "serena",
+      "duration": 6.0,
+      "text": "白龙又把思考强度拉满了喵！连吃三根金香蕉，反重力全速超车！"
+    },
+    {
+      "id": "line_07",
+      "file": "line_07.mp3",
+      "role": "dafeiyu",
+      "speaker": "vivian",
+      "duration": 6.144,
+      "text": "冲出雷暴云了！还是咱们开源白嫖加白米饭吃着最踏实！"
+    },
+    {
+      "id": "line_08",
+      "file": "line_08.mp3",
+      "role": "hakimi",
+      "speaker": "serena",
+      "duration": 4.272,
+      "text": "跑分第一，车速也第一！试试滚动滚轮拉拉鱼眼玩玩喵！"
+    }
+  ]
+}
