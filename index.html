@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI 娘鱼眼狂飙 · 逃离 403 云端公路战 | @赛博画师阿凡</title>
+</head>
+<body>
+  <div id="canvas-root"></div>
+
+  <!-- 开屏封面（仅首进可点，一键进入 35s 有声鱼眼大片） -->
+  <div id="splash-overlay">
+    <div class="splash-card">
+      <div class="splash-badge">B10 · CEL FISHEYE DOLLY ZOOM × THREE.JS</div>
+      <h1 class="splash-title">AI 娘鱼眼狂飙：逃离 403 云端公路战</h1>
+      <p class="splash-sub">哈基米掌舵 × 挎斗大肥鱼抱饭狂飙 · 滚轮实时拉鱼眼透视 · 躲避 403 收费站与 1.7 tok/s 慢车道</p>
+      <div class="splash-actions">
+        <button id="btn-start-cinema" class="btn-primary">▶ 40s 有声鱼眼大片 (P)</button>
+        <button id="btn-start-free" class="btn-secondary">🏍️ 直接手操飙车</button>
+      </div>
+      <div class="splash-hints">
+        <span><b>滚轮 / 捏合</b> 拉鱼眼 Dolly Zoom</span>
+        <span><b>A / D</b> 压弯变道</span>
+        <span><b>Shift</b> 香蕉氮气</span>
+        <span><b>拖拽</b> 360° 环视</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部极简赛璐璐信息条 -->
+  <header id="hud-top">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <span class="brand-name">AI 娘鱼眼狂飙</span>
+      <span class="brand-tag" id="hud-act-tag">云端盘山高速</span>
+    </div>
+
+    <div class="telemetry-bar">
+      <div class="stat-pill stat-fov">
+        <span class="stat-label">FISHEYE FOV</span>
+        <span class="stat-val" id="hud-fov">52°</span>
+      </div>
+      <div class="stat-pill stat-speed">
+        <span class="stat-label">SPEED</span>
+        <span class="stat-val" id="hud-speed">168 <small>KM/H</small></span>
+      </div>
+      <div class="stat-pill stat-banana">
+        <span class="stat-label">🍌 BANANA</span>
+        <span class="stat-val" id="hud-bananas">0</span>
+      </div>
+      <div class="stat-pill stat-score">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-val" id="hud-score">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 滚轮鱼眼实时滑条提示（右侧纤细竖条，不挡主体） -->
+  <aside id="fisheye-gauge" aria-label="Fisheye Dolly Zoom 焦段">
+    <div class="gauge-top">WIDE</div>
+    <div class="gauge-track">
+      <div class="gauge-fill" id="gauge-fill"></div>
+      <div class="gauge-thumb" id="gauge-thumb"></div>
+    </div>
+    <div class="gauge-bot">38°</div>
+  </aside>
+
+  <!-- 剧场对白字幕条（自动跟随 8 句 Qwen3-TTS 时间轴） -->
+  <div id="subtitle-box" class="hidden">
+    <span id="sub-speaker" class="sub-speaker">🐱 哈基米</span>
+    <span id="sub-text" class="sub-text"></span>
+  </div>
+
+  <!-- 底部录屏控制栏（按 H 一键隐藏） -->
+  <footer id="hud-bottom">
+    <div class="ctrl-group">
+      <button id="btn-cinema" class="ctrl-btn active" title="P：35s 有声导演大片">▶ 导演大片 (P)</button>
+      <button id="btn-cam" class="ctrl-btn" title="C：切换机位">🎥 机位 (C)</button>
+      <button id="btn-mood" class="ctrl-btn" title="1/2/3：切晴空/破晓/暴雨夜战">☀️ 晴空 (1-3)</button>
+      <button id="btn-boost" class="ctrl-btn" title="Shift：香蕉氮气鱼眼冲刺">🍌 氮气 (Shift)</button>
+      <button id="btn-gray" class="ctrl-btn" title="B：灰盒对比">🧱 灰盒 (B)</button>
+      <button id="btn-voice" class="ctrl-btn active" title="V：角色配音开关">🗣️ 配音 (V)</button>
+      <button id="btn-mute" class="ctrl-btn" title="M：静音">🔊 音效 (M)</button>
+      <button id="btn-hide" class="ctrl-btn" title="H：纯净录屏隐藏UI">👁️ 隐栏 (H)</button>
+    </div>
+    <div class="watermark-pill">🐳 @赛博画师阿凡 · 滚轮调鱼眼 · 拖拽环视</div>
+  </footer>
+
+  <!-- 结尾极简结算卡片（可一键重看或继续试玩） -->
+  <div id="finish-card" class="hidden">
+    <div class="finish-inner">
+      <div class="finish-tag">🏁 逃离 403 成功 · CLOUD PASS</div>
+      <h2>跑分第一，车速也第一喵！</h2>
+      <p>开源白嫖永远不封号 · 试试用<b>鼠标滚轮</b>拉出 104° 极限鱼眼，或按 <b>1 / 2 / 3</b> 切换晴空 / 破晓 / 暴雨夜战</p>
+      <div class="finish-stats">
+        <div><span>最高车速</span><b id="fin-speed">286 KM/H</b></div>
+        <div><span>极限鱼眼</span><b id="fin-fov">104°</b></div>
+        <div><span>金香蕉</span><b id="fin-bananas">8 🍌</b></div>
+      </div>
+      <div class="finish-btns">
+        <button id="btn-replay-cinema" class="btn-primary">↻ 再看一遍 35s 大片</button>
+        <button id="btn-continue-play" class="btn-secondary">🎮 继续自由飙车</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
