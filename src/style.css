@@ -45,9 +45,10 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    linear-gradient(135deg, rgba(16, 14, 34, 0.56), rgba(32, 22, 62, 0.42)),
-    url('/assets/textures/cover_b10.jpg') center/cover no-repeat;
+  background-color: #211c3a;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
